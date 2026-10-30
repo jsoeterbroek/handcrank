@@ -101,7 +101,7 @@ so dimensions are changed in one place.
 | M3 × 8 + nuts | 8 | Tray lid and feet |
 | M6 × 40 bolt + nut | 1 | Knob through the crank arm |
 | M3 heat-set inserts | 8 | 4 in the base posts, 4 in the plate underside for the tray |
-| Enamelled copper wire | ≈ 40 m | 0.3–0.4 mm, 300–350 turns per coil |
+| Enamelled copper wire | ≈ 180 m | 0.30–0.32 mm, 300–350 turns per coil (≈19–22 m each); 500 g spool = 770 m at 0.3 mm |
 | Bridge rectifier | 1 | e.g. KBPC2504 or a 4× 1N5408 bridge |
 | Capacitors | 2–3 | 1000 µF 25 V (buffer) |
 | 5 V USB buck module | 1 | MP1584 / LM2596 set to 5.1 V, 1 A |
@@ -136,9 +136,9 @@ face ends up 0.6 mm from the stator.
    bearing inner race, so the disc turns 5.8 mm above the plate.
 7. **Posts.** Heat-set four M3 inserts into the base-plate posts. Lower the **stator** onto them, coil
    windows up, with the wire exit notch at the −x side. Do not screw it down yet.
-8. **Coils.** Wind 8 coils of ≈300–350 turns of 0.3–0.4 mm enamelled wire and lay them into the
-   windows. Join them 2 in series × 4 in parallel (see *Electrical notes*), then run the two output
-   leads through the channel on the stator's top face and out of the −x hole.
+8. **Coils.** Wind 8 coils of ≈300–350 turns of 0.30–0.32 mm enamelled wire (≈19–22 m per coil) and
+   lay them into the windows. Join them 2 in series × 4 in parallel (see *Electrical notes*), then
+   run the two output leads through the channel on the stator's top face and out of the −x hole.
 9. **Top rotor.** Lower the second rotor onto the shaft, magnet face **down**, so its magnets face the
    stator. Align it with the bottom rotor (its magnets sit opposite the lower ones) and tighten its hub
    pinch screw.
@@ -167,9 +167,11 @@ face ends up 0.6 mm from the stator.
 
 ## Electrical notes
 
-- **Wiring:** 8 coils at ≈0.35 mm wire, 300–350 turns each. Two in series per branch, four branches in
-  parallel: about 10–15 V AC at 150–200 rpm, which the rectifier and capacitor bank turn into a stiff
-  DC rail for the 5 V module.
+- **Wiring:** 8 coils at 0.30–0.32 mm wire, 300–350 turns each (≈19–22 m, ≈180 m total). Two in series
+  per branch, four branches in parallel: about 10–15 V AC at 150–200 rpm, which the rectifier and
+  capacitor bank turn into a stiff DC rail for the 5 V module.
+- **Coil fit:** the 14 mm window takes 21 turns per layer at 0.30 mm, so 350 turns is 17 layers ≈4.7 mm
+  of the 6 mm window. 0.35 mm only reaches 324 turns; 0.40 mm cannot reach 300 in this window.
 - **Output:** the 5 V module feeds a USB-A pigtail, into the device's sealed charge port. Do **not**
   connect the raw alternator to the device: its UPS needs a regulated input.
 - **Power:** expect 5–10 W at the battery after losses for 10–20 W of arm effort, i.e. roughly 1 minute
