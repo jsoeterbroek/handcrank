@@ -64,6 +64,16 @@ combination.
 | `crank_foot.stl` – screw-on foot, **print 4** | `crank_tray.scad` | flange down |
 | `crank_spacer.stl` – stator→plate spacer, **print 4** | `crank_tray.scad` | standing up |
 
+| Winder STL (`stl/`) | Source (`cad/`) | Print orientation |
+|---|---|---|
+| `crank_winder_form.stl` – mandrel + base cheek + end-plate posts | `crank_winder.scad` | cheek down, mandrel up |
+| `crank_winder_hub.stl` – shaft clamp with 608 boss | `crank_winder.scad` | flange down |
+| `crank_winder_end.stl` – removable front cheek | `crank_winder.scad` | flat |
+| `crank_winder_crank.stl` – crank arm + knob | `crank_winder.scad` | arm flat, knob up |
+| `crank_winder_upright.stl` – 608 bearing plate | `crank_winder.scad` | flat |
+| `crank_winder_clamp.stl` – U-clamp for the upright | `crank_winder.scad` | web down, walls up |
+| `crank_winder_base.stl` – base plate with C-clamp slot | `crank_winder.scad` | flat |
+
 `stl/handcrank.3mf` is a Bambu Studio project with the tray and base pre-plated.
 
 ## Commands
@@ -75,6 +85,7 @@ python3 cad/tools/render.py                 # regenerate renders/*.png (run expo
 openscad cad/crank_assembly.scad            # assembled preview (add -D EXPLODE=45)
 openscad -D 'CHECK="rotor:stator"' cad/crank_assembly.scad   # clearance check
 openscad -D SECTION=true cad/crank_assembly.scad             # half-section
+openscad cad/crank_winder_assembly.scad            # coil winder preview (add -D CW_EXPLODE=20)
 ```
 
 `export.py` prints the size, triangle count and open-edge count per part; `bad edges: 0` means the mesh
@@ -104,19 +115,21 @@ so dimensions are changed in one place.
 
 ![All 3D printed parts](renders/01_3D.jpeg)
 
+The coil winder is a separate accessory; its seven printed parts are listed under *Coil winder*.
+
 ## Other parts
 
 | Item | Qty | Size / spec |
 |---|---|---|
 | N48 disc magnets | 16 (+1 spare) | Ø15 × 3 mm |
-| 608-2RS bearings | 2 | 8 × 22 × 7 mm |
-| Silver-steel shaft | 2 | Ø8 mm, one ground flat; rotor 55 mm, crank 32 mm |
+| 608-2RS bearings | 2 (+1 for the winder) | 8 × 22 × 7 mm |
+| Silver-steel shaft | 2 (+55 mm for the winder) | Ø8 mm, one ground flat; rotor 55 mm, crank 32 mm |
 | M3 socket screws | 4 × 30 | Stack screws: top plate → spacer tube → stator lug → base post insert |
 | M3 × 16 | 8 | Rotor discs to clamp hubs (7 mm disc + 4.3 mm hub body = 11.3 mm, so 16 mm is the shortest screw that still engages) |
 | M3 × 8 + nuts | 8 | Tray lid and feet |
 | M6 × 40 bolt + nut | 1 | Knob through the crank arm |
 | M3 heat-set inserts | 8 | 4 in the base posts, 4 in the plate underside for the tray |
-| Enamelled copper wire | ≈ 180 m | 0.30–0.32 mm, 300–350 turns per coil (≈19–22 m each); 500 g spool = 770 m at 0.3 mm |
+| Enamelled copper wire | ≈185 m | 0.30 mm, 304–320 turns per coil (≈23 m each); 500 g spool = 770 m at 0.30 mm |
 | Bridge rectifier | 1 | e.g. KBPC2504 or a 4× 1N5408 bridge |
 | Capacitors | 2–3 | 1000 µF 25 V (buffer) |
 | 5 V USB buck module | 1 | MP1584 / LM2596 set to 5.1 V, 1 A |
@@ -171,9 +184,10 @@ face ends up 0.6 mm from the stator.
    bearing inner race, so the disc turns 5.8 mm above the plate.
 7. **Posts.** Heat-set four M3 inserts into the base-plate posts. Lower the **stator** onto them, coil
    windows up, with the wire exit notch at the −x side. Do not screw it down yet.
-8. **Coils.** Wind 8 coils of ≈300–350 turns of 0.30–0.32 mm enamelled wire (≈19–22 m per coil) and
-   lay them into the windows. Join them 2 in series × 4 in parallel (see *Electrical notes*), then
-   run the two output leads through the channel on the stator's top face and out of the −x hole.
+8. **Coils.** Wind 8 coils on the coil winder (see *Coil winder*): 19–20 turns per layer × 16 layers
+   ≈304–320 turns of 0.30 mm wire each. Slide each coil into a window with its long axis radial, inner
+   end toward the hub. Join them 2 in series × 4 in parallel (see *Electrical notes*), then run the two
+   output leads through the channel on the stator's top face and out of the −x hole.
 9. **Top rotor.** Lower the second rotor onto the shaft, magnet face **down**, so its magnets face the
    stator. Align it with the bottom rotor: its magnets sit directly over the lower ones, with opposite
    polarity (the pattern in step 1 is already mirrored for this). Tighten its hub pinch screw.
@@ -200,18 +214,69 @@ face ends up 0.6 mm from the stator.
     output holds 5 V. Check that no screw head or magnet touches the stator (the gap is 0.6 mm per
     side).
 
+## Coil winder
+
+The eight coils are much easier to make identical on the printed winder in `cad/crank_winder.scad`. The
+form sets a **3.8 × 28.0 mm** inner opening; 16 layers of 0.30 mm wire build out to about
+**13.4 × 37.6 mm**, 6 mm thick, which drops into the 14 × 40 × 6 mm stator windows.
+
+![Coil winder, exploded](renders/crank_winder.png)
+
+*Exploded view: base, clamp, bearing upright, form and hub, end plate and crank.*
+
+![Coil winder form](renders/crank_winder_form.png)
+
+*The form: 3.8 × 28.0 mm mandrel, two end-plate posts, and the 6 mm winding gap.*
+
+Winding target: **19–20 turns per layer × 16 layers = 304–320 turns** of 0.30 mm wire, about 23 m per
+coil. Check the first coil in a stator window before winding the other seven. 0.32 mm wire fills the
+6 mm gap with fewer turns; the 3.8 mm mandrel is sized for 0.30 mm.
+
+| Winder part | Qty | Notes |
+|---|---|---|
+| `crank_winder_form` | 1 | Base cheek, 3.8 × 28 mm mandrel, end-plate posts |
+| `crank_winder_hub` | 1 | Shaft clamp with 10 mm 608 boss |
+| `crank_winder_end` | 1 | Removable front cheek |
+| `crank_winder_crank` | 1 | Crank and knob |
+| `crank_winder_upright` | 1 | 608 bearing plate |
+| `crank_winder_clamp` | 1 | U-clamp for the upright |
+| `crank_winder_base` | 1 | Base plate with C-clamp slot |
+
+Hardware: 1 × 608-2RS, 55 mm of 8 mm shaft, 4 × M3×8 (form to hub), 2 × M3×8 (end plate),
+2 × M3×16 + nuts (hub and crank pinch), 2 × M3×30 + nuts (clamp through-bolts), 4 × M3×8 (clamp to
+base). All parts print flat, no supports.
+
+Assembly:
+
+1. Press the 608 into the upright's front pocket; it seats against the 20 mm shoulder.
+2. Screw the clamp to the base with four M3×8 from below; slide the upright into the clamp and fit the
+   two M3×30 through-bolts and nuts.
+3. Screw the hub to the back of the form with four M3×8 through the form face.
+4. Slide the shaft through the bearing; fit the form hub on the front and the crank on the back;
+   tighten both pinch screws with the hub's 10 mm boss against the bearing inner race.
+5. Fit the end plate on the two posts with M3×8. The gap between the cheeks is 6.0 mm.
+6. Clamp the base to the bench through the front slot if the tool walks while winding.
+
+Winding:
+
+1. Wrap the mandrel with one layer of PET tape as a release film; tape the start lead to the base
+   cheek.
+2. Feed from the spool with light tension; keep the wire flat and count 19–20 turns per layer.
+3. After 16 layers, tape the coil, remove the end plate, and slide the coil forward off the mandrel.
+4. Check thickness (≤6.0 mm), width (≤14 mm) and length (≤38 mm) against a stator window; adjust the
+   layer count before winding the rest.
+
 ## Electrical notes
 
-- **Wiring:** 8 coils at 0.30–0.32 mm wire, 300–350 turns each (≈19–22 m, ≈180 m total). Two in series
+- **Wiring:** 8 coils at 0.30 mm wire, 304–320 turns each (≈23 m, ≈185 m total). Two in series
   per branch, four branches in parallel: about 10–15 V AC at 150–200 rpm, which the rectifier and
   capacitor bank turn into a stiff DC rail for the 5 V module.
-- **Coil fit:** the 14 mm window takes 21 turns per layer at 0.30 mm, so 350 turns is 17 layers ≈4.7 mm
-  of the 6 mm window. 0.35 mm only reaches 324 turns; 0.40 mm cannot reach 300 in this window.
-- **Winding jig:** eight identical coils are much easier on a crank-driven form. The reference build
-  uses a bearing-mounted shaft, interchangeable forms and a spool holder; for eight coils a printed form
-  with the coil's inner opening, a lead slot and a clamp plate on a bolt-and-crank is enough. Count
-  turns mechanically or mark every 50, and check the first coil fits the 14 mm window and the 6 mm
-  stator before winding the other seven.
+- **Coil fit:** the winder builds a 13.4 × 37.6 mm coil, 6 mm thick, on a 3.8 × 28.0 mm mandrel:
+  16 layers × 19–20 turns of 0.30 mm. It fits the 14 × 40 × 6 mm window with about 0.3 mm side
+  clearance; check the first coil. 0.32 mm wire needs fewer layers/turns; 0.35–0.40 mm do not reach
+  300 turns in this window.
+- **Winding jig:** `crank_winder` makes all eight coils identical; see *Coil winder*. Count layers
+  rather than every turn; 16 layers is the target.
 - **Output:** the 5 V module feeds a USB-A pigtail, into the device's sealed charge port. Do **not**
   connect the raw alternator to the device: its UPS needs a regulated input.
 - **Power:** expect 5–10 W at the battery after losses for 10–20 W of arm effort, i.e. roughly 1 minute
@@ -224,7 +289,7 @@ face ends up 0.6 mm from the stator.
 
 ## Printing notes
 
-- No supports anywhere: every part prints flat or standing on a flat face.
+- No supports anywhere: every generator and coil-winder part prints flat or standing on a flat face.
 - The rotor discs are identical; print two and flip one.
 - The gears print flat. Use 4 walls and 40 % infill for the 66T gear; the teeth are 1.5 mm module.
 - PETG for the gears and arm is worth it; PLA is fine for the frame.
@@ -232,9 +297,10 @@ face ends up 0.6 mm from the stator.
 
 ## Credit
 
-The printed frame, rotor/stator arrangement and gear step-up are this project's own CAD. The generator
-concept and winding approach were informed by the public build videos transcribed in `reference/yt/`
-(transcripts only; the videos themselves are not redistributed).
+The printed frame, rotor/stator arrangement, gear step-up and coil winder are this project's own CAD.
+The generator concept and winding approach were informed by the public build videos transcribed in
+`reference/yt/` (transcripts only; the videos themselves are not redistributed); the reference build's
+winding jig informed the winder.
 
 ## Use at your own risk
 

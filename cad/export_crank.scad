@@ -12,6 +12,7 @@ use <crank_hub.scad>
 use <crank_gears.scad>
 use <crank_arm.scad>
 use <crank_tray.scad>
+use <crank_winder.scad>
 
 PART = "base";
 
@@ -40,3 +41,12 @@ if (PART == "lid") cr_lid();
 if (PART == "foot") translate([0, 0, 0]) cr_foot();
 // spacer tube: standing up (x4)
 if (PART == "spacer") cr_spacer();
+
+// ---- coil winder accessory (print flat, no supports) ----
+if (PART == "winder_form") cw_form();
+if (PART == "winder_hub") cw_hub();
+if (PART == "winder_end") cw_end();
+if (PART == "winder_crank") cw_crank();
+if (PART == "winder_upright") cw_upright();
+if (PART == "winder_clamp") cw_clamp();
+if (PART == "winder_base") cw_base();

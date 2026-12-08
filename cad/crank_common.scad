@@ -4,7 +4,7 @@
 // port. An axial-flux alternator (two 8-magnet rotors either side of an 8-coil stator)
 // is driven 3:1 from a crank handle. Rectifier, buffer caps and a 5 V USB module sit in
 // a tray under the base plate; the pigtail plugs into the case's charge port.
-// Assembly, cut list and winding notes: docs/CRANK.md.
+// Assembly, cut list and winding notes: README.md.
 //
 // Assembly position:
 //   z = 0 at the base-plate TOP face; the plate hangs below (z = -CR_PLATE_T).

@@ -27,9 +27,18 @@ PARTS = {
     'lid':            'crank_lid',
     'foot':           'crank_foot',
     'spacer':         'crank_spacer',
+    'winder_form':    'crank_winder_form',
+    'winder_hub':     'crank_winder_hub',
+    'winder_end':     'crank_winder_end',
+    'winder_crank':   'crank_winder_crank',
+    'winder_upright': 'crank_winder_upright',
+    'winder_clamp':   'crank_winder_clamp',
+    'winder_base':    'crank_winder_base',
 }
 DEFAULT = ['base', 'stator', 'top', 'rotor', 'hub', 'gear_big', 'gear_small',
-           'arm', 'knob', 'tray', 'lid', 'foot', 'spacer']
+           'arm', 'knob', 'tray', 'lid', 'foot', 'spacer',
+           'winder_form', 'winder_hub', 'winder_end', 'winder_crank',
+           'winder_upright', 'winder_clamp', 'winder_base']
 
 
 def read_ascii(path):
