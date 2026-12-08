@@ -73,6 +73,8 @@ combination.
 | `crank_winder_upright.stl` – 608 bearing plate | `crank_winder.scad` | flat |
 | `crank_winder_clamp.stl` – U-clamp for the upright | `crank_winder.scad` | web down, walls up |
 | `crank_winder_base.stl` – base plate with C-clamp slot | `crank_winder.scad` | flat |
+| `crank_spool_stand.stl` – spool stand, base + 80 mm post | `crank_winder.scad` | flat, post up |
+| `crank_spool_cone.stl` – stepped spool cone, **print 2** | `crank_winder.scad` | flange down |
 
 `stl/handcrank.3mf` is a Bambu Studio project with the tray and base pre-plated.
 
@@ -86,6 +88,7 @@ openscad cad/crank_assembly.scad            # assembled preview (add -D EXPLODE=
 openscad -D 'CHECK="rotor:stator"' cad/crank_assembly.scad   # clearance check
 openscad -D SECTION=true cad/crank_assembly.scad             # half-section
 openscad cad/crank_winder_assembly.scad            # coil winder preview (add -D CW_EXPLODE=20)
+openscad cad/crank_spool_assembly.scad             # spool holder preview
 ```
 
 `export.py` prints the size, triangle count and open-edge count per part; `bad edges: 0` means the mesh
@@ -115,7 +118,7 @@ so dimensions are changed in one place.
 
 ![All 3D printed parts](renders/01_3D.jpeg)
 
-The coil winder is a separate accessory; its seven printed parts are listed under *Coil winder*.
+The coil winder and spool holder are separate accessories; their printed parts are listed under *Coil winder*.
 
 ## Other parts
 
@@ -261,10 +264,35 @@ Winding:
 
 1. Wrap the mandrel with one layer of PET tape as a release film; tape the start lead to the base
    cheek.
-2. Feed from the spool with light tension; keep the wire flat and count 19–20 turns per layer.
+2. Feed from the spool on the holder with light tension; keep the wire flat and count 19–20 turns per layer.
 3. After 16 layers, tape the coil, remove the end plate, and slide the coil forward off the mandrel.
 4. Check thickness (≤6.0 mm), width (≤14 mm) and length (≤38 mm) against a stator window; adjust the
    layer count before winding the rest.
+
+### Spool holder
+
+![Spool holder](renders/crank_spool.png)
+
+*Spool holder with the demo spool (not printed): stand, two stepped cones, M8 axle and wing nut.*
+
+The stand is separate; place it on the bench on the spool side of the winder. The M8 bolt drops into the
+post's open U-slot, so the spool can be changed without threading the bolt out. The stepped cones
+(12/16/20/24 mm) centre common spool bores; the felt washer between the post and the first cone sets the
+drag.
+
+| Spool part | Qty | Notes |
+|---|---|---|
+| `crank_spool_stand` | 1 | Base + 80 mm post with U-slot for the M8 axle |
+| `crank_spool_cone` | 2 | Stepped 12/16/20/24 mm spool-bore adapters |
+
+Hardware: M8 × 120–150 bolt, M8 wing nut + washer, 30 mm OD × 8 mm ID felt or leather washer.
+
+1. Drop the bolt through the post's U-slot, head behind the post.
+2. Slide on the felt washer, cone (large flange out, small end toward the spool), the spool, the second
+   cone, a washer and the wing nut.
+3. Tighten the wing nut until the spool turns with light drag; it should not overrun when you stop
+   pulling.
+4. Clamp the base through the front slot; feed the wire to the winder.
 
 ## Electrical notes
 

@@ -29,6 +29,7 @@ VIEWS = {
     'crank_tray':      ('stl:tray', (1100, 850), ISO, [], False),
     'crank_winder':    ('crank_winder_assembly.scad', (1400, 1100), '0,0,0,62,0,32,0', ['-D', 'CW_EXPLODE=20'], False),
     'crank_winder_form': ('stl:winder_form', (1100, 850), ISO, [], False),
+    'crank_spool':     ('crank_spool_assembly.scad', (1200, 1000), '0,0,0,62,0,32,0', [], False),
 }
 
 

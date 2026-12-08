@@ -61,6 +61,24 @@ CW_BASE_T      = 6.0;
 CW_BASE_ROUND  = 8.0;
 CW_EXPLODE     = 0;        // set > 0 for an exploded preview only
 
+// ---------------- spool holder ----------------
+CW_SPOOL_BASE_X   = 120.0;
+CW_SPOOL_BASE_Y   = 100.0;
+CW_SPOOL_BASE_T   = 6.0;
+CW_SPOOL_POST_W   = 60.0;
+CW_SPOOL_POST_H   = 80.0;
+CW_SPOOL_POST_T   = 8.0;
+CW_SPOOL_POST_Y0  = CW_SPOOL_BASE_Y/2 - CW_SPOOL_POST_T - 4;  // 38
+CW_SPOOL_AXLE_H   = 55.0;     // above the base top
+CW_SPOOL_SLOT_W   = 8.4;      // M8 axle drops into the U-slot
+CW_SPOOL_CONE_D   = 30.0;
+CW_SPOOL_CONE_L   = 14.0;
+CW_SPOOL_DEMO_D   = 80.0;     // demo spool flange
+CW_SPOOL_DEMO_BARREL = 40.0;
+CW_SPOOL_DEMO_W   = 50.0;
+CW_SPOOL_DEMO_FLANGE_T = 3.0;
+CW_SPOOL_DEMO_BORE = 20.0;
+
 module cw_stadium(w, l) {
     hull() for (p = [-1, 1]) translate([0, p*(l-w)/2]) circle(d = w);
 }
@@ -179,6 +197,74 @@ module cw_base() {
     }
 }
 
+
+// spool stand: base + post, M8 axle drops into the open U-slot
+module cw_spool_stand() {
+    difference() {
+        union() {
+            translate([-CW_SPOOL_BASE_X/2, -CW_SPOOL_BASE_Y/2, 0])
+                linear_extrude(CW_SPOOL_BASE_T) cr_rrect(CW_SPOOL_BASE_X, CW_SPOOL_BASE_Y, 8);
+            translate([-CW_SPOOL_POST_W/2, CW_SPOOL_POST_Y0, CW_SPOOL_BASE_T])
+                cube([CW_SPOOL_POST_W, CW_SPOOL_POST_T, CW_SPOOL_POST_H]);
+        }
+        // U-slot: open at the top, semicircular cradle at the axle height
+        translate([-CW_SPOOL_SLOT_W/2, CW_SPOOL_POST_Y0 - 1, CW_SPOOL_BASE_T + CW_SPOOL_AXLE_H])
+            cube([CW_SPOOL_SLOT_W, CW_SPOOL_POST_T + 2, CW_SPOOL_POST_H + 2]);
+        translate([0, CW_SPOOL_POST_Y0 - 1, CW_SPOOL_BASE_T + CW_SPOOL_AXLE_H])
+            rotate([-90, 0, 0]) cylinder(d = CW_SPOOL_SLOT_W, h = CW_SPOOL_POST_T + 2);
+        // C-clamp slot in the base
+        translate([0, -40, -1]) hull() for (x = [-15, 15])
+            translate([x, 0, 0]) cylinder(d = 12, h = CW_SPOOL_BASE_T + 2);
+    }
+}
+
+// stepped spool cone, print flange down; 11/16/20/24 mm steps cover common bores
+module cw_spool_cone() {
+    difference() {
+        union() {
+            cylinder(d = CW_SPOOL_CONE_D, h = 4);
+            translate([0, 0, 4]) cylinder(d = 24, h = 4);
+            translate([0, 0, 8]) cylinder(d = 20, h = 2);
+            translate([0, 0, 10]) cylinder(d = 16, h = 2);
+            translate([0, 0, 12]) cylinder(d = 12, h = 2);
+        }
+        translate([0, 0, -1]) cylinder(d = CW_BORE, h = CW_SPOOL_CONE_L + 2);
+    }
+}
+
+// demo spool for the assembly render (not printed)
+module cw_spool_demo() {
+    z = CW_SPOOL_BASE_T + CW_SPOOL_AXLE_H;
+    difference() {
+        union() {
+            translate([0, -CW_SPOOL_DEMO_W/2, z]) rotate([-90, 0, 0])
+                cylinder(d = CW_SPOOL_DEMO_BARREL, h = CW_SPOOL_DEMO_W);
+            translate([0, CW_SPOOL_DEMO_W/2, z]) rotate([-90, 0, 0])
+                cylinder(d = CW_SPOOL_DEMO_D, h = CW_SPOOL_DEMO_FLANGE_T);
+            translate([0, -CW_SPOOL_DEMO_W/2 - CW_SPOOL_DEMO_FLANGE_T, z]) rotate([-90, 0, 0])
+                cylinder(d = CW_SPOOL_DEMO_D, h = CW_SPOOL_DEMO_FLANGE_T);
+        }
+        translate([0, -CW_SPOOL_DEMO_W/2 - 5, z]) rotate([-90, 0, 0])
+            cylinder(d = CW_SPOOL_DEMO_BORE, h = CW_SPOOL_DEMO_W + 10);
+    }
+}
+
+module cw_spool_assembly() {
+    z = CW_SPOOL_BASE_T + CW_SPOOL_AXLE_H;
+    color("#3a6ea5") cw_spool_stand();
+    color("#3a3a3a") cw_spool_demo();
+    color("#d98c00") {
+        translate([0, 36, z]) rotate([90, 0, 0]) cw_spool_cone();
+        translate([0, -36, z]) rotate([-90, 0, 0]) cw_spool_cone();
+    }
+    color("#b03030") translate([0, 38, z]) rotate([90, 0, 0]) cylinder(d = 30, h = 2);
+    color("silver") {
+        translate([0, 50, z]) rotate([90, 0, 0]) cylinder(d = 8, h = 92);
+        translate([0, 50, z]) rotate([90, 0, 0]) cylinder(d = 14, h = 4);
+    }
+    color("#7f8c8d") translate([0, -36, z]) rotate([90, 0, 0]) cylinder(d = 18, h = 6);
+}
+
 module cw_bearing() {
     difference() {
         cylinder(d = CR_BRG_D, h = CR_BRG_T);
@@ -198,5 +284,6 @@ module cw_assembly() {
     color("#8e44ad") translate([0, 16, 66]) rotate([-90, 0, 0]) cw_crank();
 }
 
-if (is_undef(ASSEMBLY) && is_undef(CW_ASSEMBLY)) cw_form();
+if (is_undef(ASSEMBLY) && is_undef(CW_ASSEMBLY) && is_undef(CW_SPOOL_ASSEMBLY)) cw_form();
 if (!is_undef(CW_ASSEMBLY) && CW_ASSEMBLY) cw_assembly();
+if (!is_undef(CW_SPOOL_ASSEMBLY) && CW_SPOOL_ASSEMBLY) cw_spool_assembly();

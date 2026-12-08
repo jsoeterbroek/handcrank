@@ -50,3 +50,5 @@ if (PART == "winder_crank") cw_crank();
 if (PART == "winder_upright") cw_upright();
 if (PART == "winder_clamp") cw_clamp();
 if (PART == "winder_base") cw_base();
+if (PART == "spool_stand") cw_spool_stand();
+if (PART == "spool_cone") cw_spool_cone();
