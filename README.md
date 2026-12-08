@@ -78,6 +78,8 @@ combination.
 | `crank_counter_cam.stl` – 4 mm spiral cam | `crank_winder.scad` | flat |
 | `crank_counter_plate.stl` – counter plate + C-clamp foot | `crank_winder.scad` | foot down, plate up |
 | `crank_counter_plunger.stl` – follower plunger | `crank_winder.scad` | standing |
+| `crank_guide_base.stl` – C-clamp base + 8 mm rod socket | `crank_winder.scad` | flat, socket up |
+| `crank_guide_carriage.stl` – sliding carriage + eyelet | `crank_winder.scad` | flat |
 
 `stl/handcrank.3mf` is a Bambu Studio project with the tray and base pre-plated.
 
@@ -93,6 +95,7 @@ openscad -D SECTION=true cad/crank_assembly.scad             # half-section
 openscad cad/crank_winder_assembly.scad            # coil winder preview (add -D CW_EXPLODE=20)
 openscad cad/crank_spool_assembly.scad             # spool holder preview
 openscad cad/crank_counter_assembly.scad            # turns counter preview
+openscad cad/crank_guide_assembly.scad             # wire guide preview
 ```
 
 `export.py` prints the size, triangle count and open-edge count per part; `bad edges: 0` means the mesh
@@ -122,7 +125,7 @@ so dimensions are changed in one place.
 
 ![All 3D printed parts](renders/01_3D.jpeg)
 
-The coil winder, spool holder and turns counter are separate accessories; their printed parts are listed under *Coil winder*.
+The coil winder, spool holder, turns counter and wire guide are separate accessories; their printed parts are listed under *Coil winder*.
 
 ## Other parts
 
@@ -268,7 +271,7 @@ Winding:
 
 1. Wrap the mandrel with one layer of PET tape as a release film; tape the start lead to the base
    cheek.
-2. Feed from the spool on the holder with light tension; keep the wire flat and count 19–20 turns per layer.
+2. Feed from the spool through the wire guide with light tension; keep the wire flat and count 19–20 turns per layer.
 3. After 16 layers, tape the coil, remove the end plate, and slide the coil forward off the mandrel.
 4. Check thickness (≤6.0 mm), width (≤14 mm) and length (≤38 mm) against a stator window; adjust the
    layer count before winding the rest.
@@ -321,6 +324,26 @@ Hardware: hand tally counter, light spring (pen spring), 2 zip ties, C-clamp, M3
 5. One cam revolution = one count. Wind 304–320 and stop.
 
 The tally may need a lighter return spring; the 4 mm cam rise gives a clear click without over-travelling the button.
+
+### Wire guide
+
+![Wire guide](renders/crank_guide.png)
+
+*Wire guide: C-clamp base, 8 mm rod, sliding carriage and PTFE eyelet.*
+
+The guide sits at the form and keeps the wire off the cheeks while you lay each layer. The carriage slides on the rod; pinch it at the form centre, then move it up and down across the 6 mm coil as the layers build.
+
+| Guide part | Qty | Notes |
+|---|---|---|
+| `crank_guide_base` | 1 | C-clamp base, 8 mm rod socket, M3 set screw |
+| `crank_guide_carriage` | 1 | 8 mm slide, pinch, 50 mm arm, 3.2 mm eyelet |
+
+Hardware: 8 mm × 150 rod, M3×16 + nut for the carriage pinch, M3 set screw for the base, C-clamp, 3 mm OD × ~1.5 mm ID PTFE tube.
+
+1. Clamp the base to the bench or winder base; insert the 8 mm rod and tighten the set screw.
+2. Slide the carriage onto the rod; set the eyelet at the form centre and pinch the carriage.
+3. Glue a 10 mm length of PTFE tube in the eyelet; thread the wire through it.
+4. Move the carriage up and down across the 6 mm coil to lay the turns evenly; keep light tension.
 
 ## Electrical notes
 

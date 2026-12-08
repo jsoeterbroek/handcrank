@@ -93,6 +93,20 @@ CW_CNT_FOOT_T    = 6.0;
 CW_CNT_HOLE      = 5.2;
 CW_CNT_SPRING_D  = 12.0;
 
+// ---------------- wire guide ----------------
+CW_GUIDE_BASE_X  = 80.0;
+CW_GUIDE_BASE_Y  = 60.0;
+CW_GUIDE_BASE_T  = 6.0;
+CW_GUIDE_SOCKET  = 16.0;
+CW_GUIDE_SOCKET_H = 20.0;
+CW_GUIDE_ROD_L   = 150.0;
+CW_GUIDE_BLOCK   = 20.0;
+CW_GUIDE_BLOCK_H = 16.0;
+CW_GUIDE_ARM_L   = 50.0;
+CW_GUIDE_ARM_W   = 10.0;
+CW_GUIDE_ARM_T   = 4.0;
+CW_GUIDE_EYE     = 3.2;      // 3 mm PTFE tube
+
 module cw_stadium(w, l) {
     hull() for (p = [-1, 1]) translate([0, p*(l-w)/2]) circle(d = w);
 }
@@ -318,6 +332,52 @@ module cw_counter_demo() {
     color("#c0392b") translate([33.2, 4, 61]) rotate([0, 90, 0]) cylinder(d = 8, h = 1.5);
 }
 
+
+// wire guide base: C-clamp foot and 8 mm rod socket
+module cw_guide_base() {
+    difference() {
+        union() {
+            translate([-CW_GUIDE_BASE_X/2, -CW_GUIDE_BASE_Y/2, 0])
+                cube([CW_GUIDE_BASE_X, CW_GUIDE_BASE_Y, CW_GUIDE_BASE_T]);
+            translate([25, 0, CW_GUIDE_BASE_T])
+                cylinder(d = CW_GUIDE_SOCKET, h = CW_GUIDE_SOCKET_H);
+        }
+        translate([25, 0, -1]) cylinder(d = CW_BORE, h = CW_GUIDE_SOCKET_H + 2);
+        translate([25, -9, 16]) rotate([90, 0, 0])
+            cylinder(d = CW_SCREW, h = 18);
+        translate([-20, 0, -1]) hull() for (x = [-15, 15])
+            translate([x, 0, 0]) cylinder(d = 12, h = CW_GUIDE_BASE_T + 2);
+    }
+}
+
+// sliding carriage: 8 mm rod bore, pinch, 50 mm arm and PTFE eyelet
+module cw_guide_carriage() {
+    difference() {
+        union() {
+            translate([-CW_GUIDE_BLOCK/2, -CW_GUIDE_BLOCK/2, 0])
+                cube([CW_GUIDE_BLOCK, CW_GUIDE_BLOCK, CW_GUIDE_BLOCK_H]);
+            translate([-CW_GUIDE_ARM_L, -CW_GUIDE_ARM_W/2, 0])
+                cube([CW_GUIDE_ARM_L, CW_GUIDE_ARM_W, CW_GUIDE_ARM_T]);
+        }
+        translate([0, 0, -1]) cylinder(d = CW_BORE, h = CW_GUIDE_BLOCK_H + 2);
+        translate([-CW_SLIT/2, -CW_GUIDE_BLOCK/2 - 1, -1])
+            cube([CW_SLIT, CW_GUIDE_BLOCK/2 + 1, CW_GUIDE_BLOCK_H + 2]);
+        translate([-CW_GUIDE_BLOCK/2 - 1, -7, CW_GUIDE_BLOCK_H/2])
+            rotate([0, 90, 0]) cylinder(d = CW_SCREW, h = CW_GUIDE_BLOCK + 2);
+        translate([-CW_GUIDE_ARM_L + 3, 0, -1])
+            cylinder(d = CW_GUIDE_EYE, h = CW_GUIDE_ARM_T + 2);
+    }
+}
+
+module cw_guide_assembly() {
+    color("#3a6ea5") cw_guide_base();
+    color("silver") translate([25, 0, CW_GUIDE_BASE_T])
+        cylinder(d = CR_SHAFT_D, h = CW_GUIDE_ROD_L);
+    color("#d98c00") translate([25, 0, 64]) cw_guide_carriage();
+    color("#e0e0e0") translate([25 - CW_GUIDE_ARM_L + 3, 0, 64 - 1])
+        cylinder(d = 3, h = CW_GUIDE_ARM_T + 2);
+}
+
 module cw_counter_assembly() {
     color("#3a6ea5") translate([30, 8, 0]) cw_counter_plate();
     color("#d98c00") translate([0, 8, CW_CNT_PLATE_Z]) rotate([90, 0, 0]) cw_counter_cam();
@@ -360,7 +420,8 @@ module cw_assembly() {
     color("#8e44ad") translate([0, 16, 66]) rotate([-90, 0, 0]) cw_crank();
 }
 
-if (is_undef(ASSEMBLY) && is_undef(CW_ASSEMBLY) && is_undef(CW_SPOOL_ASSEMBLY) && is_undef(CW_COUNTER_ASSEMBLY)) cw_form();
+if (is_undef(ASSEMBLY) && is_undef(CW_ASSEMBLY) && is_undef(CW_SPOOL_ASSEMBLY) && is_undef(CW_COUNTER_ASSEMBLY) && is_undef(CW_GUIDE_ASSEMBLY)) cw_form();
 if (!is_undef(CW_ASSEMBLY) && CW_ASSEMBLY) cw_assembly();
 if (!is_undef(CW_SPOOL_ASSEMBLY) && CW_SPOOL_ASSEMBLY) cw_spool_assembly();
 if (!is_undef(CW_COUNTER_ASSEMBLY) && CW_COUNTER_ASSEMBLY) cw_counter_assembly();
+if (!is_undef(CW_GUIDE_ASSEMBLY) && CW_GUIDE_ASSEMBLY) cw_guide_assembly();

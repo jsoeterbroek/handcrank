@@ -55,3 +55,5 @@ if (PART == "spool_cone") cw_spool_cone();
 if (PART == "counter_cam") cw_counter_cam();
 if (PART == "counter_plate") cw_counter_plate();
 if (PART == "counter_plunger") cw_counter_plunger();
+if (PART == "guide_base") cw_guide_base();
+if (PART == "guide_carriage") cw_guide_carriage();
