@@ -57,3 +57,5 @@ if (PART == "counter_plate") cw_counter_plate();
 if (PART == "counter_plunger") cw_counter_plunger();
 if (PART == "guide_base") cw_guide_base();
 if (PART == "guide_carriage") cw_guide_carriage();
+if (PART == "tension_body") cw_tension_body();
+if (PART == "tension_plunger") cw_tension_plunger();

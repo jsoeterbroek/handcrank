@@ -32,6 +32,7 @@ VIEWS = {
     'crank_spool':     ('crank_spool_assembly.scad', (1200, 1000), '0,0,0,62,0,32,0', [], False),
     'crank_counter':   ('crank_counter_assembly.scad', (1200, 1000), '0,0,0,62,0,32,0', [], False),
     'crank_guide':     ('crank_guide_assembly.scad', (1000, 900), '0,0,0,62,0,32,0', [], False),
+    'crank_tension':   ('crank_tension_assembly.scad', (1200, 1000), '0,0,0,62,0,32,0', [], False),
 }
 
 

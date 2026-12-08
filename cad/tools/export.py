@@ -41,6 +41,8 @@ PARTS = {
     'counter_plunger':'crank_counter_plunger',
     'guide_base':     'crank_guide_base',
     'guide_carriage': 'crank_guide_carriage',
+    'tension_body':   'crank_tension_body',
+    'tension_plunger':'crank_tension_plunger',
 }
 DEFAULT = ['base', 'stator', 'top', 'rotor', 'hub', 'gear_big', 'gear_small',
            'arm', 'knob', 'tray', 'lid', 'foot', 'spacer',
@@ -48,7 +50,8 @@ DEFAULT = ['base', 'stator', 'top', 'rotor', 'hub', 'gear_big', 'gear_small',
            'winder_upright', 'winder_clamp', 'winder_base',
            'spool_stand', 'spool_cone',
            'counter_cam', 'counter_plate', 'counter_plunger',
-           'guide_base', 'guide_carriage']
+           'guide_base', 'guide_carriage',
+           'tension_body', 'tension_plunger']
 
 
 def read_ascii(path):

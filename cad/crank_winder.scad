@@ -107,6 +107,19 @@ CW_GUIDE_ARM_W   = 10.0;
 CW_GUIDE_ARM_T   = 4.0;
 CW_GUIDE_EYE     = 3.2;      // 3 mm PTFE tube
 
+// ---------------- wire tensioner ----------------
+CW_TENS_X        = 30.0;
+CW_TENS_Y        = 30.0;
+CW_TENS_Z        = 20.0;
+CW_TENS_CH_Y     = 9.0;     // wire channel centre
+CW_TENS_CH_W     = 4.0;
+CW_TENS_CH_Z     = 10.0;     // channel bottom
+CW_TENS_CH_H     = 10.0;
+CW_TENS_PAD_D    = 10.0;
+CW_TENS_PAD_T    = 2.0;
+CW_TENS_PLUNGER_D = 10.0;
+CW_TENS_PLUNGER_L = 8.0;
+
 module cw_stadium(w, l) {
     hull() for (p = [-1, 1]) translate([0, p*(l-w)/2]) circle(d = w);
 }
@@ -369,6 +382,53 @@ module cw_guide_carriage() {
     }
 }
 
+
+// in-line felt tensioner, clamps on the 8 mm wire-guide rod
+module cw_tension_body() {
+    difference() {
+        translate([-CW_TENS_X/2, -CW_TENS_Y/2, 0])
+            cube([CW_TENS_X, CW_TENS_Y, CW_TENS_Z]);
+        translate([0, 0, -1]) cylinder(d = CW_BORE, h = CW_TENS_Z + 2);
+        translate([-CW_SLIT/2, -CW_TENS_Y/2 - 1, -1])
+            cube([CW_SLIT, CW_TENS_Y/2 + 1, CW_TENS_Z + 2]);
+        translate([-CW_TENS_X/2 - 1, -7, CW_TENS_Z/2])
+            rotate([0, 90, 0]) cylinder(d = CW_SCREW, h = CW_TENS_X + 2);
+        // open-top wire channel and fixed pad recess
+        translate([-CW_TENS_X/2 - 1, CW_TENS_CH_Y - CW_TENS_CH_W/2, CW_TENS_CH_Z])
+            cube([CW_TENS_X + 2, CW_TENS_CH_W, CW_TENS_CH_H + 2]);
+        translate([0, CW_TENS_CH_Y, CW_TENS_CH_Z])
+            cylinder(d = CW_TENS_PAD_D, h = CW_TENS_PAD_T);
+        // plunger guide and adjuster
+        translate([0, CW_TENS_CH_Y, CW_TENS_CH_Z + CW_TENS_PAD_T])
+            cylinder(d = CW_TENS_PLUNGER_D + 0.5, h = CW_TENS_PLUNGER_L + 2);
+        translate([0, CW_TENS_CH_Y, CW_TENS_CH_Z + CW_TENS_PAD_T])
+            cylinder(d = CW_SCREW, h = CW_TENS_Z);
+    }
+}
+
+module cw_tension_plunger() {
+    difference() {
+        union() {
+            cylinder(d = CW_TENS_PLUNGER_D, h = CW_TENS_PLUNGER_L);
+            translate([0, 0, CW_TENS_PLUNGER_L]) cylinder(d = 12, h = 2);
+        }
+        translate([0, 0, -1]) cylinder(d = CW_TENS_PAD_D, h = CW_TENS_PAD_T + 1);
+        translate([0, 0, CW_TENS_PLUNGER_L]) cylinder(d = CW_SCREW, h = 3);
+    }
+}
+
+module cw_tension_assembly() {
+    color("#3a6ea5") cw_guide_base();
+    color("silver") translate([25, 0, CW_GUIDE_BASE_T])
+        cylinder(d = CR_SHAFT_D, h = CW_GUIDE_ROD_L);
+    color("#d98c00") translate([25, 0, 30]) cw_tension_body();
+    color("#c0392b") translate([25, CW_TENS_CH_Y, 42]) cw_tension_plunger();
+    color("#b03030") translate([25, CW_TENS_CH_Y, 40]) cylinder(d = CW_TENS_PAD_D, h = CW_TENS_PAD_T);
+    color("silver") translate([25, CW_TENS_CH_Y, 50]) cylinder(d = 6, h = 4);
+    color("#7f8c8d") translate([25, CW_TENS_CH_Y, 54]) cylinder(d = 6, h = 3);
+    color("#d98c00") translate([25, 0, 64]) cw_guide_carriage();
+}
+
 module cw_guide_assembly() {
     color("#3a6ea5") cw_guide_base();
     color("silver") translate([25, 0, CW_GUIDE_BASE_T])
@@ -420,8 +480,9 @@ module cw_assembly() {
     color("#8e44ad") translate([0, 16, 66]) rotate([-90, 0, 0]) cw_crank();
 }
 
-if (is_undef(ASSEMBLY) && is_undef(CW_ASSEMBLY) && is_undef(CW_SPOOL_ASSEMBLY) && is_undef(CW_COUNTER_ASSEMBLY) && is_undef(CW_GUIDE_ASSEMBLY)) cw_form();
+if (is_undef(ASSEMBLY) && is_undef(CW_ASSEMBLY) && is_undef(CW_SPOOL_ASSEMBLY) && is_undef(CW_COUNTER_ASSEMBLY) && is_undef(CW_GUIDE_ASSEMBLY) && is_undef(CW_TENSION_ASSEMBLY)) cw_form();
 if (!is_undef(CW_ASSEMBLY) && CW_ASSEMBLY) cw_assembly();
 if (!is_undef(CW_SPOOL_ASSEMBLY) && CW_SPOOL_ASSEMBLY) cw_spool_assembly();
 if (!is_undef(CW_COUNTER_ASSEMBLY) && CW_COUNTER_ASSEMBLY) cw_counter_assembly();
 if (!is_undef(CW_GUIDE_ASSEMBLY) && CW_GUIDE_ASSEMBLY) cw_guide_assembly();
+if (!is_undef(CW_TENSION_ASSEMBLY) && CW_TENSION_ASSEMBLY) cw_tension_assembly();

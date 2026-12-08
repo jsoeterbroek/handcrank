@@ -80,6 +80,8 @@ combination.
 | `crank_counter_plunger.stl` – follower plunger | `crank_winder.scad` | standing |
 | `crank_guide_base.stl` – C-clamp base + 8 mm rod socket | `crank_winder.scad` | flat, socket up |
 | `crank_guide_carriage.stl` – sliding carriage + eyelet | `crank_winder.scad` | flat |
+| `crank_tension_body.stl` – inline felt tensioner body | `crank_winder.scad` | flat |
+| `crank_tension_plunger.stl` – spring-loaded felt plunger | `crank_winder.scad` | standing |
 
 `stl/handcrank.3mf` is a Bambu Studio project with the tray and base pre-plated.
 
@@ -96,6 +98,7 @@ openscad cad/crank_winder_assembly.scad            # coil winder preview (add -D
 openscad cad/crank_spool_assembly.scad             # spool holder preview
 openscad cad/crank_counter_assembly.scad            # turns counter preview
 openscad cad/crank_guide_assembly.scad             # wire guide preview
+openscad cad/crank_tension_assembly.scad           # wire tensioner preview
 ```
 
 `export.py` prints the size, triangle count and open-edge count per part; `bad edges: 0` means the mesh
@@ -125,7 +128,7 @@ so dimensions are changed in one place.
 
 ![All 3D printed parts](renders/01_3D.jpeg)
 
-The coil winder, spool holder, turns counter and wire guide are separate accessories; their printed parts are listed under *Coil winder*.
+The coil winder, spool holder, turns counter, wire guide and wire tensioner are separate accessories; their printed parts are listed under *Coil winder*.
 
 ## Other parts
 
@@ -271,7 +274,7 @@ Winding:
 
 1. Wrap the mandrel with one layer of PET tape as a release film; tape the start lead to the base
    cheek.
-2. Feed from the spool through the wire guide with light tension; keep the wire flat and count 19–20 turns per layer.
+2. Feed from the spool through the tensioner and wire guide with light tension; keep the wire flat and count 19–20 turns per layer.
 3. After 16 layers, tape the coil, remove the end plate, and slide the coil forward off the mandrel.
 4. Check thickness (≤6.0 mm), width (≤14 mm) and length (≤38 mm) against a stator window; adjust the
    layer count before winding the rest.
@@ -344,6 +347,26 @@ Hardware: 8 mm × 150 rod, M3×16 + nut for the carriage pinch, M3 set screw for
 2. Slide the carriage onto the rod; set the eyelet at the form centre and pinch the carriage.
 3. Glue a 10 mm length of PTFE tube in the eyelet; thread the wire through it.
 4. Move the carriage up and down across the 6 mm coil to lay the turns evenly; keep light tension.
+
+### Wire tensioner
+
+![Wire tensioner](renders/crank_tension.png)
+
+*Wire tensioner on the guide rod: felt clamp, spring-loaded plunger and M3 adjuster.*
+
+The tensioner clips onto the 8 mm wire-guide rod below the carriage. Two felt pads clamp the wire; the spring-loaded plunger and M3 adjuster set a light, repeatable drag. It takes the overrun out of the spool and keeps the turns tight without stretching the wire.
+
+| Tensioner part | Qty | Notes |
+|---|---|---|
+| `crank_tension_body` | 1 | 8 mm rod clamp, open wire channel, fixed pad recess |
+| `crank_tension_plunger` | 1 | spring-loaded felt pad |
+
+Hardware: M3×20 adjuster, M3 pinch, pen spring, 2 × 10 mm felt pads.
+
+1. Slide the body onto the wire-guide rod below the carriage; pinch it in place.
+2. Glue a felt pad into the body recess and one onto the plunger.
+3. Insert the plunger, spring and M3 adjuster.
+4. Thread the wire through the channel and adjust the M3 for light drag; the wire should pull smoothly but not overrun when you stop.
 
 ## Electrical notes
 
