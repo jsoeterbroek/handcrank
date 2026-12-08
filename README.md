@@ -31,6 +31,21 @@ An **axial-flux alternator** with a 3:1 spur-gear step-up:
 Everything is printed in PLA/PETG except the shafting, bearings and fasteners. All parts print flat with
 no supports. Footprint 180 × 126 mm, 68 mm tall.
 
+### Back iron
+
+The rotors are printed without a steel back iron on purpose. Steel would close the flux path and raise
+the air-gap flux, but two steel-backed rotors also attract each other hard; the 0.6 mm gap, printed
+spacers, four M3 stack screws and pinch-clamped hubs are not sized for that axial load. The magnets
+would also have to sit directly on the steel: a plate bolted behind the existing pocket floor leaves
+3.7 mm of PLA between magnet and iron and does little. Two 7 mm steel discs add about 1 kg, and the
+8-coil / 8-pole layout is not a low-cogging choice once the iron is there.
+
+The 5 V module is the limit, not flux: the winding already produces 10–15 V AC at 150–200 rpm. More flux
+buys voltage headroom, not charge current, unless the coils are rewound or the gearing changed. A
+back-iron version is a new machine: mild-steel discs (not 304/316 stainless) with the magnets glued
+directly on, a rigid frame with thrust bearings, an adjustable stator gap, and a lower-cogging slot/pole
+combination.
+
 ## Files
 
 | STL (`stl/`) | Source (`cad/`) | Print orientation |
@@ -192,6 +207,11 @@ face ends up 0.6 mm from the stator.
   capacitor bank turn into a stiff DC rail for the 5 V module.
 - **Coil fit:** the 14 mm window takes 21 turns per layer at 0.30 mm, so 350 turns is 17 layers ≈4.7 mm
   of the 6 mm window. 0.35 mm only reaches 324 turns; 0.40 mm cannot reach 300 in this window.
+- **Winding jig:** eight identical coils are much easier on a crank-driven form. The reference build
+  uses a bearing-mounted shaft, interchangeable forms and a spool holder; for eight coils a printed form
+  with the coil's inner opening, a lead slot and a clamp plate on a bolt-and-crank is enough. Count
+  turns mechanically or mark every 50, and check the first coil fits the 14 mm window and the 6 mm
+  stator before winding the other seven.
 - **Output:** the 5 V module feeds a USB-A pigtail, into the device's sealed charge port. Do **not**
   connect the raw alternator to the device: its UPS needs a regulated input.
 - **Power:** expect 5–10 W at the battery after losses for 10–20 W of arm effort, i.e. roughly 1 minute
