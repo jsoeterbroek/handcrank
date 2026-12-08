@@ -116,10 +116,30 @@ face ends up 0.6 mm from the stator.
 
 ### A. Rotor sub-assemblies (×2, mirror images)
 
+![Empty rotor pockets and the stacked magnets](assembly/assembly_a_1.jpg)
+
+*Before gluing: two empty discs and the magnet stack. Dot one reference face on every magnet before it goes in.*
+
+![Both rotors with the magnets glued in](assembly/assembly_a_2.jpg)
+
+*After gluing: alternating pattern, marked rims visible. Some magnets chipped when they snapped together — keep loose magnets apart; a chipped edge is cosmetic but must not sit proud of the disc face.*
+
 1. **Magnets.** Press the 16 N48 discs into the rotor pockets, alternating polarity around the circle.
-   Find the poles with a stack test (two magnets attract on one side, repel on the other) and keep all
-   the north faces on the same side of each disc. Glue them flush; the pockets are 3.3 mm deep for a
-   3 mm magnet.
+   Do not hunt for N/S: stack all 16 (they self-align, so every magnet in the stack has the same pole
+   facing up) and dot that exposed face on the rim of each as you slide it off — call it **A**. The
+   bridge rectifier makes the absolute pole irrelevant; only the pattern matters. Both discs are built
+   **magnet face up**:
+
+   | Pocket | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+   |---|---|---|---|---|---|---|---|---|
+   | Rotor 1 (bottom) | A↑ | A↓ | A↑ | A↓ | A↑ | A↓ | A↑ | A↓ |
+   | Rotor 2 (top) | A↓ | A↑ | A↓ | A↑ | A↓ | A↑ | A↓ | A↑ |
+
+   Rotor 2 is the **inverse** of rotor 1 because it is flipped at installation (step 9). Copying rotor
+   1 would put like poles across the gap and collapse the output. Glue each magnet flush with the disc
+   face — never proud, the rotor-to-stator gap is 0.6 mm. Before fitting the hubs, hold the two
+   finished discs magnet-face to magnet-face with the pockets aligned: they must attract. Repulsion
+   means rotor 2's pattern is wrong.
 2. **Hub to disc.** Lay a rotor with its **magnet face up**. Drop a clamp hub into the recess so its
    body sits against the disc, and fit 4 × M3×16 through the counterbored holes in the magnet face into
    the hub's self-tapping holes. Snug them: the counterbore is 6.2 mm, so the heads end up flush with
@@ -140,8 +160,8 @@ face ends up 0.6 mm from the stator.
    lay them into the windows. Join them 2 in series × 4 in parallel (see *Electrical notes*), then
    run the two output leads through the channel on the stator's top face and out of the −x hole.
 9. **Top rotor.** Lower the second rotor onto the shaft, magnet face **down**, so its magnets face the
-   stator. Align it with the bottom rotor (its magnets sit opposite the lower ones) and tighten its hub
-   pinch screw.
+   stator. Align it with the bottom rotor: its magnets sit directly over the lower ones, with opposite
+   polarity (the pattern in step 1 is already mirrored for this). Tighten its hub pinch screw.
 10. **Top plate.** Fit the four **spacer tubes** on the stator lugs, then the top plate, and run the
     four M3×30 screws down through the plate, the spacers, the stator lugs and into the base-post
     inserts. Do not fully tighten yet.
