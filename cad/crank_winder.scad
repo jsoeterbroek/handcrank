@@ -79,6 +79,20 @@ CW_SPOOL_DEMO_W   = 50.0;
 CW_SPOOL_DEMO_FLANGE_T = 3.0;
 CW_SPOOL_DEMO_BORE = 20.0;
 
+// ---------------- turns counter ----------------
+CW_CNT_R0        = 16.0;      // cam base radius
+CW_CNT_R1        = 20.0;      // cam high radius (4 mm rise)
+CW_CNT_T         = 8.0;
+CW_CNT_PLATE_Z   = 66.0;      // follower axis above the base
+CW_CNT_PLATE_W   = 60.0;
+CW_CNT_PLATE_H   = 70.0;
+CW_CNT_PLATE_T   = 8.0;
+CW_CNT_FOOT_X    = 60.0;
+CW_CNT_FOOT_Y    = 50.0;
+CW_CNT_FOOT_T    = 6.0;
+CW_CNT_HOLE      = 5.2;
+CW_CNT_SPRING_D  = 12.0;
+
 module cw_stadium(w, l) {
     hull() for (p = [-1, 1]) translate([0, p*(l-w)/2]) circle(d = w);
 }
@@ -249,6 +263,68 @@ module cw_spool_demo() {
     }
 }
 
+
+// spiral cam: one 4 mm rise per shaft revolution
+module cw_counter_cam() {
+    difference() {
+        linear_extrude(CW_CNT_T) polygon([
+            for (a = [0:5:355])
+                let (r = CW_CNT_R0 + (CW_CNT_R1 - CW_CNT_R0)*a/360)
+                    [r*cos(a), r*sin(a)]
+        ]);
+        translate([0, 0, -1]) cylinder(d = CW_BORE, h = CW_CNT_T + 2);
+        translate([-CW_SLIT/2, -CW_CNT_R0 - 1, -0.5])
+            cube([CW_SLIT, CW_CNT_R0 + 1, CW_CNT_T + 1]);
+        translate([-CW_CNT_R0 - 1, -10, CW_CNT_T/2]) rotate([0, 90, 0])
+            cylinder(d = CW_SCREW, h = 2*CW_CNT_R0 + 2);
+    }
+}
+
+// vertical counter plate with C-clamp foot, follower guide and zip-tie slots
+module cw_counter_plate() {
+    difference() {
+        union() {
+            translate([-CW_CNT_FOOT_X/2, -CW_CNT_FOOT_Y/2, 0])
+                cube([CW_CNT_FOOT_X, CW_CNT_FOOT_Y, CW_CNT_FOOT_T]);
+            translate([-CW_CNT_PLATE_T/2, -CW_CNT_PLATE_W/2, CW_CNT_FOOT_T])
+                cube([CW_CNT_PLATE_T, CW_CNT_PLATE_W, CW_CNT_PLATE_H]);
+        }
+        translate([-CW_CNT_PLATE_T/2 - 1, 0, CW_CNT_PLATE_Z])
+            rotate([0, 90, 0]) cylinder(d = CW_CNT_HOLE, h = CW_CNT_PLATE_T + 2);
+        translate([-CW_CNT_PLATE_T/2 - 1, 0, CW_CNT_PLATE_Z])
+            rotate([0, 90, 0]) cylinder(d = CW_CNT_SPRING_D, h = 3);
+        for (y = [-12, 24]) for (z = [60, 72])
+            translate([-CW_CNT_PLATE_T/2 - 1, y - 2, z - 5])
+                cube([CW_CNT_PLATE_T + 2, 4, 10]);
+        // C-clamp slot in the foot
+        translate([0, 8, -1]) hull() for (x = [-15, 15])
+            translate([x, 0, 0]) cylinder(d = 12, h = CW_CNT_FOOT_T + 2);
+    }
+}
+
+// plunger: 5 mm rod, guide flange, rounded button tip
+module cw_counter_plunger() {
+    union() {
+        cylinder(d = 5, h = 14);
+        translate([0, 0, 2]) cylinder(d = 10, h = 3);
+        translate([0, 0, 14]) sphere(d = 5);
+    }
+}
+
+// demo tally counter for the assembly render (not printed)
+module cw_counter_demo() {
+    color("#3a3a3a") translate([34, -6, 53.5]) cube([50, 28, 25]);
+    color("#d0d0d0") translate([36, 22.2, 60]) cube([46, 0.5, 10]);
+    color("#c0392b") translate([33.2, 4, 61]) rotate([0, 90, 0]) cylinder(d = 8, h = 1.5);
+}
+
+module cw_counter_assembly() {
+    color("#3a6ea5") translate([30, 8, 0]) cw_counter_plate();
+    color("#d98c00") translate([0, 8, CW_CNT_PLATE_Z]) rotate([90, 0, 0]) cw_counter_cam();
+    color("#b87333") translate([20, 8, CW_CNT_PLATE_Z]) rotate([0, -90, 0]) cw_counter_plunger();
+    cw_counter_demo();
+}
+
 module cw_spool_assembly() {
     z = CW_SPOOL_BASE_T + CW_SPOOL_AXLE_H;
     color("#3a6ea5") cw_spool_stand();
@@ -284,6 +360,7 @@ module cw_assembly() {
     color("#8e44ad") translate([0, 16, 66]) rotate([-90, 0, 0]) cw_crank();
 }
 
-if (is_undef(ASSEMBLY) && is_undef(CW_ASSEMBLY) && is_undef(CW_SPOOL_ASSEMBLY)) cw_form();
+if (is_undef(ASSEMBLY) && is_undef(CW_ASSEMBLY) && is_undef(CW_SPOOL_ASSEMBLY) && is_undef(CW_COUNTER_ASSEMBLY)) cw_form();
 if (!is_undef(CW_ASSEMBLY) && CW_ASSEMBLY) cw_assembly();
 if (!is_undef(CW_SPOOL_ASSEMBLY) && CW_SPOOL_ASSEMBLY) cw_spool_assembly();
+if (!is_undef(CW_COUNTER_ASSEMBLY) && CW_COUNTER_ASSEMBLY) cw_counter_assembly();

@@ -75,6 +75,9 @@ combination.
 | `crank_winder_base.stl` – base plate with C-clamp slot | `crank_winder.scad` | flat |
 | `crank_spool_stand.stl` – spool stand, base + 80 mm post | `crank_winder.scad` | flat, post up |
 | `crank_spool_cone.stl` – stepped spool cone, **print 2** | `crank_winder.scad` | flange down |
+| `crank_counter_cam.stl` – 4 mm spiral cam | `crank_winder.scad` | flat |
+| `crank_counter_plate.stl` – counter plate + C-clamp foot | `crank_winder.scad` | foot down, plate up |
+| `crank_counter_plunger.stl` – follower plunger | `crank_winder.scad` | standing |
 
 `stl/handcrank.3mf` is a Bambu Studio project with the tray and base pre-plated.
 
@@ -89,6 +92,7 @@ openscad -D 'CHECK="rotor:stator"' cad/crank_assembly.scad   # clearance check
 openscad -D SECTION=true cad/crank_assembly.scad             # half-section
 openscad cad/crank_winder_assembly.scad            # coil winder preview (add -D CW_EXPLODE=20)
 openscad cad/crank_spool_assembly.scad             # spool holder preview
+openscad cad/crank_counter_assembly.scad            # turns counter preview
 ```
 
 `export.py` prints the size, triangle count and open-edge count per part; `bad edges: 0` means the mesh
@@ -118,7 +122,7 @@ so dimensions are changed in one place.
 
 ![All 3D printed parts](renders/01_3D.jpeg)
 
-The coil winder and spool holder are separate accessories; their printed parts are listed under *Coil winder*.
+The coil winder, spool holder and turns counter are separate accessories; their printed parts are listed under *Coil winder*.
 
 ## Other parts
 
@@ -293,6 +297,30 @@ Hardware: M8 × 120–150 bolt, M8 wing nut + washer, 30 mm OD × 8 mm ID felt o
 3. Tighten the wing nut until the spool turns with light drag; it should not overrun when you stop
    pulling.
 4. Clamp the base through the front slot; feed the wire to the winder.
+
+### Turns counter
+
+![Turns counter](renders/crank_counter.png)
+
+*Turns counter: spiral cam on the rotor shaft, counter plate with follower guide, and a demo hand tally (not printed).*
+
+The cam makes one 4 mm rise per rotor revolution. Clamp the counter plate so the follower touches the cam; a light spring returns the plunger, and the tally button counts one per revolution. Zero the tally before each coil and wind to 304–320.
+
+| Counter part | Qty | Notes |
+|---|---|---|
+| `crank_counter_cam` | 1 | 16–20 mm spiral cam, 4 mm rise, 8 mm shaft clamp |
+| `crank_counter_plate` | 1 | Foot + upright, 5.2 mm follower guide, zip-tie slots, C-clamp slot |
+| `crank_counter_plunger` | 1 | 5 mm rod, guide flange, rounded tip |
+
+Hardware: hand tally counter, light spring (pen spring), 2 zip ties, C-clamp, M3×16 + nut for the cam pinch.
+
+1. Slide the cam onto the rotor shaft beside the upright; tighten its pinch screw.
+2. Clamp the counter plate to the winder base or bench; line the follower hole up with the cam and adjust the plate until the cam's outer profile just touches the plunger.
+3. Insert the plunger through the plate, rounded tip against the tally button; the flange on the cam side, spring between flange and plate.
+4. Zip-tie the tally to the plate with its button against the plunger; zero the tally.
+5. One cam revolution = one count. Wind 304–320 and stop.
+
+The tally may need a lighter return spring; the 4 mm cam rise gives a clear click without over-travelling the button.
 
 ## Electrical notes
 

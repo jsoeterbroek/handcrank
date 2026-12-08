@@ -52,3 +52,6 @@ if (PART == "winder_clamp") cw_clamp();
 if (PART == "winder_base") cw_base();
 if (PART == "spool_stand") cw_spool_stand();
 if (PART == "spool_cone") cw_spool_cone();
+if (PART == "counter_cam") cw_counter_cam();
+if (PART == "counter_plate") cw_counter_plate();
+if (PART == "counter_plunger") cw_counter_plunger();
