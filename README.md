@@ -149,11 +149,6 @@ The coil winder, spool holder, turns counter, wire guide and wire tensioner are 
 | USB-A pigtail | 1 | To the device's charge port (USB-A→USB-C adapter if needed) |
 | Spacer tubes | 4 | Printed (`crank_spacer`), or aluminium cut to `CR_TPOST_H` = 11.9 mm of clear height |
 
-## Assembly
-
-See the [assembly guide](docs/ASSEMBLY.md) for the complete build, coil-winder setup, electrical notes
-and testing.
-
 ## Credit
 
 The printed frame, rotor/stator arrangement, gear step-up and coil winder are this project's own CAD.

@@ -35,7 +35,7 @@ The coil winder, spool holder, turns counter, wire guide and wire tensioner are 
 | 608-2RS bearings | 2 (+1 for the winder) | 8 × 22 × 7 mm |
 | Silver-steel shaft | 2 (+55 mm for the winder) | Ø8 mm, one ground flat; rotor 55 mm, crank 32 mm |
 | M3 socket screws | 4 × 30 | Stack screws: top plate → spacer tube → stator lug → base post insert |
-| M3 × 16 | 8 | Rotor discs to clamp hubs (7 mm disc + 4.3 mm hub body = 11.3 mm, so 16 mm is the shortest screw that still engages) |
+| M3 × 8 countersunk screws | 8 | Rotor discs to clamp hubs, 4 per rotor; KING microschroeven A520-030-008 |
 | M3 × 8 + nuts | 8 | Tray lid and feet |
 | M6 × 40 bolt + nut | 1 | Knob through the crank arm |
 | M3 heat-set inserts | 8 | 4 in the base posts, 4 in the plate underside for the tray |
@@ -51,15 +51,15 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
 
 ## Step 2 - Rotor sub-assemblies (×2, mirror images)
 
-![Magnet stack with every top face cross-marked](../assembly/assembly_a_1.jpg)
+![Magnet stack with every top face cross-marked](../assembly/assembly_2_1_1.jpg)
 
 *All magnets stacked together, with every top face marked with a permanent-marker cross to avoid confusion.*
 
-![Both rotors with glued magnets in alternating cross-marked patterns](../assembly/assembly_a_2.jpg)
+![Both rotors with glued magnets in alternating cross-marked patterns](../assembly/assembly_2_1_2.jpg)
 
 *After gluing: every other magnet shows a marked cross; the crosses occupy the alternate positions on the second rotor.*
 
-![Rotor halves joined for the polarity check](../assembly/assembly_a_3.jpg)
+![Rotor halves joined for the polarity check](../assembly/assembly_2_1_3.jpg)
 
 *Polarity check after gluing: the two rotor halves snapped together, with a central hole visible on each outward face.*
 
@@ -83,9 +83,14 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
 2. **Hub to disc.** Lay a rotor with its **magnet face up**. Hold the clamp hub against the rotor's
    **back face** (opposite the magnet pockets), with the flat face of the hub body against the disc and
    the **10 mm boss pointing away from the rotor**. The boss does not go into the central D-bore; that
-   bore is for the shaft. Fit 4 × M3×16 through the counterbored holes in the magnet face into the hub's
-   self-tapping holes. Snug them: the counterbore is 6.2 mm, so the heads end up flush with the magnet
+   bore is for the shaft. Fit 4 × M3×8 **countersunk screws** through the counterbored holes in the
+   magnet face into the hub's self-tapping holes. Snug them: the counterbore is 6.2 mm, so the heads end
+   up flush with the magnet
    face. This is the only chance to fit these screws.
+
+![Rotor halve with assembled clamp hub](../assembly/assembly_2_2_1.jpg)
+
+
 3. **Shaft.** Slide the hub onto the rotor shaft (flat to flat) and tighten the pinch screw through the
    hub's side slit.
 4. **Repeat** for the second rotor, but with its **magnet face down** (mirror image). The two discs are
