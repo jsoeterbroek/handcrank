@@ -51,21 +51,22 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
 
 ## Step 2 - Rotor sub-assemblies (×2, mirror images)
 
-![Empty rotor disc, reverse side](../assembly/assembly_a_3.jpg)
+![Magnet stack with every top face cross-marked](../assembly/assembly_a_1.jpg)
 
-*The reverse side of an empty rotor disc. Print two identical discs; one is flipped during installation.*
+*All magnets stacked together, with every top face marked with a permanent-marker cross to avoid confusion.*
 
-![Marked magnet stack](../assembly/assembly_a_1.jpg)
+![Both rotors with glued magnets in alternating cross-marked patterns](../assembly/assembly_a_2.jpg)
 
-*The stacked magnets with the reference face marked. Mark every magnet before gluing.*
+*After gluing: every other magnet shows a marked cross; the crosses occupy the alternate positions on the second rotor. Some magnets chipped when they snapped together — keep loose magnets apart; a chipped edge is cosmetic but must not sit proud of the disc face.*
 
-![Both rotors with the magnets glued in](../assembly/assembly_a_2.jpg)
+![Rotor halves joined for the polarity check](../assembly/assembly_a_3.jpg)
 
-*After gluing: alternating pattern, marked rims visible. Some magnets chipped when they snapped together — keep loose magnets apart; a chipped edge is cosmetic but must not sit proud of the disc face.*
+*Polarity check after gluing: the two rotor halves snapped together, with a central hole visible on each outward face.*
 
 1. **Magnets.** Press the 16 N48 discs into the rotor pockets, alternating polarity around the circle.
    Do not hunt for N/S: stack all 16 (they self-align, so every magnet in the stack has the same pole
-   facing up) and dot that exposed face on the rim of each as you slide it off — call it **A**. The bridge rectifier makes the absolute pole irrelevant; only the pattern matters. Both discs are built
+   facing up) and dot that exposed face on the rim of each as you slide it off — call it **A**. The
+   bridge rectifier makes the absolute pole irrelevant; only the pattern matters. Both discs are built
    **magnet face up**:
 
    | Pocket | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
@@ -75,9 +76,10 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
 
    Rotor 2 is the **inverse** of rotor 1 because it is flipped at installation (step 9). Copying rotor
    1 would put like poles across the gap and collapse the output. Glue each magnet flush with the disc
-   face — never proud, the rotor-to-stator gap is 0.6 mm. Before fitting the hubs, hold the two
-   finished discs magnet-face to magnet-face with the pockets aligned: they must attract. Repulsion
-   means rotor 2's pattern is wrong.
+   face — never proud, the rotor-to-stator gap is 0.6 mm. **Be careful: once the two halves snap
+   together, they can be very hard to separate.** Before fitting the hubs, carefully hold the finished
+   discs magnet-face to magnet-face with the pockets aligned and the central holes facing outward.
+   They should snap together; if they do not, at least one magnet is oriented incorrectly.
 2. **Hub to disc.** Lay a rotor with its **magnet face up**. Drop a clamp hub into the recess so its
    body sits against the disc, and fit 4 × M3×16 through the counterbored holes in the magnet face into
    the hub's self-tapping holes. Snug them: the counterbore is 6.2 mm, so the heads end up flush with
