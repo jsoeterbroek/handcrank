@@ -80,10 +80,12 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
    finished discs magnet-face to magnet-face with the pockets aligned and the central holes facing
    outward. They should snap together; if they do not, at least one magnet is oriented incorrectly.
    **Be careful: once the two halves snap together, they can be very hard to separate.**
-2. **Hub to disc.** Lay a rotor with its **magnet face up**. Drop a clamp hub into the recess so its
-   body sits against the disc, and fit 4 × M3×16 through the counterbored holes in the magnet face into
-   the hub's self-tapping holes. Snug them: the counterbore is 6.2 mm, so the heads end up flush with
-   the magnet face. This is the only chance to fit these screws.
+2. **Hub to disc.** Lay a rotor with its **magnet face up**. Hold the clamp hub against the rotor's
+   **back face** (opposite the magnet pockets), with the flat face of the hub body against the disc and
+   the **10 mm boss pointing away from the rotor**. The boss does not go into the central D-bore; that
+   bore is for the shaft. Fit 4 × M3×16 through the counterbored holes in the magnet face into the hub's
+   self-tapping holes. Snug them: the counterbore is 6.2 mm, so the heads end up flush with the magnet
+   face. This is the only chance to fit these screws.
 3. **Shaft.** Slide the hub onto the rotor shaft (flat to flat) and tighten the pinch screw through the
    hub's side slit.
 4. **Repeat** for the second rotor, but with its **magnet face down** (mirror image). The two discs are
