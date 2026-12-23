@@ -138,7 +138,7 @@ The coil winder, spool holder, turns counter, wire guide and wire tensioner are 
 | 608-2RS bearings | 2 (+1 for the winder) | 8 × 22 × 7 mm |
 | Silver-steel shaft | 2 (+55 mm for the winder) | Ø8 mm, one ground flat; rotor 55 mm, crank 32 mm |
 | M3 socket screws | 4 × 30 | Stack screws: top plate → spacer tube → stator lug → base post insert |
-| M3 × 16 | 8 | Rotor discs to clamp hubs (7 mm disc + 4.3 mm hub body = 11.3 mm, so 16 mm is the shortest screw that still engages) |
+| M3 × 8 countersunk screws | 8 | Rotor discs to clamp hubs, 4 per rotor; KING microschroeven A520-030-008 |
 | M3 × 8 + nuts | 8 | Tray lid and feet |
 | M6 × 40 bolt + nut | 1 | Knob through the crank arm |
 | M3 heat-set inserts | 8 | 4 in the base posts, 4 in the plate underside for the tray |
@@ -148,6 +148,11 @@ The coil winder, spool holder, turns counter, wire guide and wire tensioner are 
 | 5 V USB buck module | 1 | MP1584 / LM2596 set to 5.1 V, 1 A |
 | USB-A pigtail | 1 | To the device's charge port (USB-A→USB-C adapter if needed) |
 | Spacer tubes | 4 | Printed (`crank_spacer`), or aluminium cut to `CR_TPOST_H` = 11.9 mm of clear height |
+
+## Assembly
+
+See the [assembly guide](docs/ASSEMBLY.md) for the complete build, coil-winder setup, electrical notes
+and testing.
 
 ## Credit
 

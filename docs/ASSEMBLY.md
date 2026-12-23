@@ -84,9 +84,10 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
    **back face** (opposite the magnet pockets), with the flat face of the hub body against the disc and
    the **10 mm boss pointing away from the rotor**. The boss does not go into the central D-bore; that
    bore is for the shaft. Fit 4 × M3×8 **countersunk screws** through the counterbored holes in the
-   magnet face into the hub's self-tapping holes. Snug them: the counterbore is 6.2 mm, so the heads end
-   up flush with the magnet
-   face. This is the only chance to fit these screws.
+   magnet face into the hub's self-tapping holes. Snug them: the counterbore is 6.2 mm in diameter and
+   4.5 mm deep, leaving the head below the magnet face and the screw tip just inside the hub. If a tip
+   protrudes from the hub, check the screw seating and printed hole depth before fitting the rotor.
+   This is the only chance to fit these screws.
 
 ![Rotor halve with assembled clamp hub](../assembly/assembly_2_2_1.jpg)
 
