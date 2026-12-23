@@ -76,10 +76,10 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
 
    Rotor 2 is the **inverse** of rotor 1 because it is flipped at installation (step 9). Copying rotor
    1 would put like poles across the gap and collapse the output. Glue each magnet flush with the disc
-   face — never proud, the rotor-to-stator gap is 0.6 mm. **Be careful: once the two halves snap
-   together, they can be very hard to separate.** Before fitting the hubs, carefully hold the finished
-   discs magnet-face to magnet-face with the pockets aligned and the central holes facing outward.
-   They should snap together; if they do not, at least one magnet is oriented incorrectly.
+   face — never proud, the rotor-to-stator gap is 0.6 mm. Before fitting the hubs, carefully hold the
+   finished discs magnet-face to magnet-face with the pockets aligned and the central holes facing
+   outward. They should snap together; if they do not, at least one magnet is oriented incorrectly.
+   **Be careful: once the two halves snap together, they can be very hard to separate.**
 2. **Hub to disc.** Lay a rotor with its **magnet face up**. Drop a clamp hub into the recess so its
    body sits against the disc, and fit 4 × M3×16 through the counterbored holes in the magnet face into
    the hub's self-tapping holes. Snug them: the counterbore is 6.2 mm, so the heads end up flush with
