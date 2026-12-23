@@ -57,7 +57,7 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
 
 ![Both rotors with glued magnets in alternating cross-marked patterns](../assembly/assembly_a_2.jpg)
 
-*After gluing: every other magnet shows a marked cross; the crosses occupy the alternate positions on the second rotor. Some magnets chipped when they snapped together — keep loose magnets apart; a chipped edge is cosmetic but must not sit proud of the disc face.*
+*After gluing: every other magnet shows a marked cross; the crosses occupy the alternate positions on the second rotor.*
 
 ![Rotor halves joined for the polarity check](../assembly/assembly_a_3.jpg)
 
@@ -65,14 +65,14 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
 
 1. **Magnets.** Press the 16 N48 discs into the rotor pockets, alternating polarity around the circle.
    Do not hunt for N/S: stack all 16 (they self-align, so every magnet in the stack has the same pole
-   facing up) and dot that exposed face on the rim of each as you slide it off — call it **A**. The
-   bridge rectifier makes the absolute pole irrelevant; only the pattern matters. Both discs are built
+   facing up) and mark the exposed face with a cross of each as you slide it off. The bridge rectifier
+   makes the absolute pole irrelevant; only the pattern matters. Both discs are built
    **magnet face up**:
 
    | Pocket | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
    |---|---|---|---|---|---|---|---|---|
-   | Rotor 1 (bottom) | A↑ | A↓ | A↑ | A↓ | A↑ | A↓ | A↑ | A↓ |
-   | Rotor 2 (top) | A↓ | A↑ | A↓ | A↑ | A↓ | A↑ | A↓ | A↑ |
+   | Rotor 1 (bottom) | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ |
+   | Rotor 2 (top) | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ |
 
    Rotor 2 is the **inverse** of rotor 1 because it is flipped at installation (step 9). Copying rotor
    1 would put like poles across the gap and collapse the output. Glue each magnet flush with the disc
