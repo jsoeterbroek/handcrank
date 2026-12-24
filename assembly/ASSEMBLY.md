@@ -67,19 +67,16 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
    | Rotor 1 (bottom) | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ |
    | Rotor 2 (top) | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ | Marked ↓ | Marked ↑ |
 
-   Rotor 2 is the **inverse** of rotor 1 because it is flipped at installation (step 9). Copying rotor
-   1 would put like poles across the gap and collapse the output. Glue each magnet flush with the disc
-   face — never proud, the rotor-to-stator gap is 0.6 mm. 
+   Rotor 2 is the **inverse** of rotor 1 because it is flipped at installation (step 9). Copying rotor 1 would put like poles across the gap and collapse the output. Glue each magnet flush with the disc face — never proud, the rotor-to-stator gap is 0.6 mm. 
 
 ![Both rotors with glued magnets in alternating cross-marked patterns](../assembly/assembly_2_1_2.jpg)
+
 *After gluing: every other magnet shows a marked cross; the crosses occupy the alternate positions on the second rotor.*
 
-   Before fitting the hubs in the next step, carefully hold the
-   finished discs magnet-face to magnet-face with the pockets aligned and the central holes facing
-   outward. They should snap together; if they do not, at least one magnet is oriented incorrectly.
-   **Be careful: once the two halves snap together, they can be very hard to separate.**
+   Before fitting the hubs in the next step, carefully hold the finished discs magnet-face to magnet-face with the pockets aligned and the central holes facing outward. They should snap together; if they do not, at least one magnet is oriented incorrectly. **Be careful: once the two halves snap together, they can be very hard to separate.**
 
 ![Rotor halves joined for the polarity check](../assembly/assembly_2_1_3.jpg)
+
 *Polarity check after gluing: the two rotor halves snapped together, with a central hole visible on each outward face.*
 
 2. **Hub to disc.** Lay a rotor with its **magnet face up**. Hold the clamp hub against the rotor's
@@ -91,7 +88,9 @@ Read the whole sequence first: the two rotors and their clamp hubs are built as 
    protrudes from the hub, check the screw seating and printed hole depth before fitting the rotor.
    This is the only chance to fit these screws.
 
-![Rotor halve with assembled clamp hub](../assembly/assembly_2_2_1.jpg)
+![Rotor halves with assembled clamp hub](../assembly/assembly_2_2_1.jpg)
+
+*Rotor halves with assembled clamp hub.*
 
 
 3. **Shaft.** Slide the hub onto the rotor shaft (flat to flat) and tighten the pinch screw through the
