@@ -19,6 +19,7 @@ PARTS = {
     'top':            'crank_top',
     'rotor':          'crank_rotor',
     'hub':            'crank_hub',
+    'hub_ring':       'crank_hub_ring',  # optional: original deep rotor counterbores only
     'gear_big':       'crank_gear_big',
     'gear_small':     'crank_gear_small',
     'arm':            'crank_arm',

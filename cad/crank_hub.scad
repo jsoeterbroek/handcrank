@@ -21,4 +21,12 @@ module cr_hub(boss=true) {
     }
 }
 
+// Optional 3 mm screw-seat ring for the original deep counterbores. Print one, clone seven in the slicer.
+module cr_hub_ring() {
+    difference() {
+        cylinder(d = CR_HUB_RING_D, h = CR_HUB_RING_H);
+        translate([0, 0, -0.5]) cylinder(d = CR_HUB_RING_ID, h = CR_HUB_RING_H + 1);
+    }
+}
+
 if (is_undef(ASSEMBLY)) cr_hub();

@@ -69,6 +69,10 @@ CR_POSTS      = [[62,52], [-62,52], [-62,-52], [62,-52]];   // r = 81
 CR_POST_D     = 12.0;
 CR_TPOST_D    = 14.0;       // spacer tube, stator lug -> top plate
 CR_SCREW_D    = 3.4;
+// Optional shim for the original 6.2 mm-deep rotor counterbores only; not for the revised 4.5 mm depth.
+CR_HUB_RING_D = CR_HUB_CB_D - 0.2;
+CR_HUB_RING_ID = CR_SCREW_D;
+CR_HUB_RING_H = 3.0;
 CR_INSERT_D   = 4.0;        // M3 heat-set insert
 CR_CB_D       = 6.4;        // M3 socket-head counterbore
 CR_CB_DEPTH   = 3.4;

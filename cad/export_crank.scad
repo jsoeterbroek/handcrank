@@ -26,6 +26,8 @@ if (PART == "top") cr_top_plate();
 if (PART == "rotor") cr_rotor();
 // clamp hub: boss up (as modelled)
 if (PART == "hub") cr_hub();
+// optional screw-seat ring for original deep rotor counterbores
+if (PART == "hub_ring") cr_hub_ring();
 // gears: flat, profile vertical
 if (PART == "gear_big") cr_gear_big();
 if (PART == "gear_small") cr_gear_small();
